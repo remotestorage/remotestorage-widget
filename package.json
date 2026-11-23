@@ -10,7 +10,9 @@
     "build": "NODE_ENV=production webpack",
     "dev": "webpack serve",
     "open": "opener http://localhost:8008",
-    "version": "npm run build && git add build/"
+    "version": "npm run build && git add build/",
+    "test": "node --test test/*.test.cjs",
+    "test:solid": "node --test test/solid-integration.cjs"
   },
   "repository": {
     "type": "git",
@@ -42,6 +44,8 @@
     "rimraf": "^6.1.3",
     "webpack": "^5.106.1",
     "webpack-cli": "^7.0.2",
-    "webpack-dev-server": "^5.2.3"
-  }
+    "webpack-dev-server": "^5.2.3",
+    "playwright": "^1.58.2"
+  },
+  "types": "index.d.ts"
 }
