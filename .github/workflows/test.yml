@@ -6,19 +6,19 @@ on:
       - master
   pull_request:
 
-permissions:
-  contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
           cache: npm
       - run: npm ci
-      # `npm test` builds the UMD bundle and runs the regression guard,
-      # which verifies it loads in Node/SSR, browser and AMD environments.
       - run: npm test
+      - run: npm run build
