@@ -8,6 +8,8 @@
     "clean": "rimraf --glob build/*",
     "prebuild": "npm run clean -s",
     "build": "NODE_ENV=production webpack",
+    "pretest": "npm run build",
+    "test": "node test/umd.test.js",
     "dev": "webpack serve",
     "open": "opener http://localhost:8008",
     "version": "npm run build && git add build/"

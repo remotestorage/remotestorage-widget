@@ -9,7 +9,15 @@ module.exports = {
     filename: 'widget.js',
     library: 'Widget',
     libraryTarget: 'umd',
-    libraryExport: 'default'
+    libraryExport: 'default',
+    // Use `globalThis` as the UMD root instead of webpack's default `self`.
+    // `self` is not defined in Node/SSR environments, so the eager reference in
+    // the UMD wrapper made importing the bundle throw `ReferenceError: self is
+    // not defined` (e.g. in SvelteKit/Vite SSR). `globalThis` exists in every
+    // environment we support and is `window` in browsers, so the standalone
+    // `<script>` global keeps working.
+    // See https://github.com/remotestorage/remotestorage-widget/issues/145
+    globalObject: 'globalThis'
   },
   mode: isProd ? 'production' : 'development',
   devtool: isProd ? 'source-map' : 'eval-source-map',
