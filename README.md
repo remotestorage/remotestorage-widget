@@ -118,3 +118,8 @@ The demo app will then be served at http://localhost:8008
 Run the tests:
 
     npm test
+
+GitHub Actions in `.github/workflows/` are pinned to commit SHAs, with the
+version in a trailing comment (`uses: owner/action@<sha> # v1.2.3`).
+Dependabot opens a monthly PR to update them. `npm test` fails if a workflow
+uses an action that isn't pinned.
